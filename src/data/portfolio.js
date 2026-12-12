@@ -1,0 +1,255 @@
+export const portfolio = {
+  profile: {
+    name: "Pedro Oliveira",
+    role: "Software Engineer",
+    headline: "Construindo interfaces, automações e produtos que resolvem problemas reais.",
+    summary:
+      "Engenheiro de software com experiência em aplicações web escaláveis e sistemas de automação com IA. Meu trabalho combina React, TypeScript, arquitetura de interfaces e desenvolvimento de produtos.",
+    location: "Rio de Janeiro, Brasil",
+    availability: "Aberto a novas oportunidades",
+    links: {
+      linkedin: "https://www.linkedin.com/in/pedro-oliveira-639110350/",
+      github: "https://github.com/dev-PedroOliveira",
+      email: "pedrooliveira.230603@gmail.com",
+    },
+  },
+  experiences: [
+    {
+      slug: "luma-health",
+      company: "Luma Health",
+      role: "Estagiário",
+      employmentType: "Estágio",
+      period: "Jul 2026 — Atual",
+      duration: "6 meses",
+      location: "Remoto",
+      current: true,
+      featured: true,
+      brandColor: "#FF6600",
+      brandText: "#0D1012",
+      brandAccent: "#FFC24D",
+      brandLogo: "/logos/luma.png",
+      summary:
+        "Parte do time de engenharia, apoiando o desenvolvimento de workflows com IA e soluções de automação para melhorar operações de saúde e a experiência do paciente.",
+      highlights: [
+        "Implementação de soluções técnicas e melhorias baseadas nas necessidades do negócio.",
+        "Desenvolvimento de workflows com IA e agentes automatizados.",
+        "Integrações e melhorias de processos internos.",
+        "Troubleshooting e evolução contínua de pipelines de automação.",
+        "Documentação de workflows e processos técnicos.",
+      ],
+      technologies: ["IA", "Automação", "Workflows", "Integrações"],
+    },
+    {
+      slug: "membrus",
+      company: "Membrus",
+      role: "Co-Founder | Front-End Engineer",
+      employmentType: "Autônomo",
+      period: "Jan 2026 — Atual",
+      duration: "1 ano",
+      location: "Rio de Janeiro, Brasil · Remoto",
+      current: true,
+      featured: true,
+      brandColor: "#529BFF",
+      brandText: "#0D1012",
+      brandAccent: "#7BC9FF",
+      brandLogo: "/logos/membrus.png",
+      summary:
+        "Co-fundador de uma plataforma B2B SaaS que ajuda igrejas a digitalizar a gestão de membros e substituir processos manuais por uma aplicação web centralizada e escalável.",
+      highlights: [
+        "Desenvolvimento e manutenção de aplicações responsivas com React e TypeScript.",
+        "Construção de dashboards, páginas administrativas, componentes reutilizáveis e formulários complexos.",
+        "Funcionalidades para cadastro de membros, solicitações, administração e comunicação.",
+        "Contribuição para decisões de produto, UX e evolução de um design system.",
+      ],
+      technologies: [
+        "React",
+        "TypeScript",
+        "Material UI",
+        "React Query",
+        "Redux",
+      ],
+    },
+    {
+      slug: "shifting",
+      company: "SHIFTING",
+      role: "Engenheiro de software",
+      employmentType: "Meio período",
+      period: "Jan 2025 — Mar 2026",
+      duration: "1 ano 3 meses",
+      location: "Nova York, Estados Unidos · Remoto",
+      current: false,
+      featured: true,
+      brandColor: "#000000",
+      brandText: "#FFFFFF",
+      brandAccent: "#43BCCD",
+      brandLogo: "/logos/shifting.png",
+      summary:
+        "Engenheiro front-end responsável pelo desenvolvimento e manutenção de aplicações web com React e TypeScript.",
+      highlights: [
+        "Padronização visual de um projeto legado com um tema global baseado em design tokens.",
+        "Construção e manutenção de interfaces e componentes.",
+        "Correção de bugs e melhorias de experiência do usuário.",
+        "Uso de Material UI e Styled Components para consistência e escalabilidade.",
+      ],
+      technologies: [
+        "React",
+        "TypeScript",
+        "Material UI",
+        "Styled Components",
+        "Redux",
+      ],
+    },
+  ],
+  projects: [
+    {
+      slug: "atlas-anatomico-3d",
+      name: "Atlas Anatômico 3D",
+      eyebrow: "Visualizador educacional 3D",
+      period: "Dez 2026 — Atual",
+      featured: true,
+      heroOrbit: true,
+      tone: "violet",
+      brandColor: "#2B1459",
+      brandAccent: "#8B5CF6",
+      brandSecondary: "#C4B5FD",
+      summary:
+        "Visualizador web interativo de anatomia humana em 3D para estudo em notebooks, tablets e celulares.",
+      description:
+        "Aplicação educacional que reúne camadas anatômicas reais, navegação 3D, pontos de referência e ferramentas de estudo em uma experiência responsiva.",
+      challenge:
+        "Transformar modelos anatômicos complexos em uma interface acessível, rápida e útil para estudo em diferentes dispositivos.",
+      solution:
+        "Uma aplicação React com Three.js e React Three Fiber, carregamento sob demanda de modelos GLB comprimidos com Draco, navegação por câmera e ferramentas de estudo.",
+      impact:
+        "O projeto entrega uma experiência interativa com camadas de ossos, músculos, vasos e órgãos, além de tradução para português, inglês e terminologia anatômica em latim.",
+      architecture:
+        [
+          "React 19 com Vite",
+          "Three.js e React Three Fiber para renderização 3D",
+          "React Drei para controles e recursos da cena",
+          "Modelos GLB com compressão Draco e carregamento sob demanda",
+          "Camadas anatômicas, marcadores e foco automático de câmera",
+          "Interface responsiva com ferramentas de estudo e tradução",
+        ],
+      technologies: [
+        "React",
+        "Three.js",
+        "React Three Fiber",
+        "React Drei",
+        "Vite",
+        "Tailwind CSS",
+        "Draco",
+        "GLB",
+      ],
+      links: {
+        live: "https://atlas-anatomico-3d-ten.vercel.app/",
+        repository:
+          "https://github.com/dev-PedroOliveira/atlas-anatomico-3d",
+      },
+    },
+    {
+      slug: "membrus",
+      name: "Membrus",
+      eyebrow: "SaaS multi-tenant",
+      period: "Jan 2026 — Atual",
+      featured: true,
+      tone: "lime",
+      brandColor: "#2563EB",
+      brandAccent: "#529BFF",
+      brandSecondary: "#7BC9FF",
+      brandLogo: "/logos/membrus.png",
+      summary:
+        "Plataforma para gestão de membros, comunicação e administração de igrejas.",
+      description:
+        "Co-fundei e desenvolvi o Membrus com meu irmão. Em nosso primeiro mês, alcançamos clientes pagantes em diferentes regiões do Brasil, com o produto já validado em produção.",
+      challenge:
+        "Centralizar processos que antes dependiam de tarefas manuais e ferramentas desconectadas, criando uma experiência simples para administradores e membros.",
+      solution:
+        "Uma aplicação web multi-tenant com frontend em React 19 e TypeScript, APIs modulares em NestJS e persistência com Prisma ORM.",
+      impact:
+        "Clientes pagantes em diferentes regiões do Brasil já no primeiro mês de operação.",
+      architecture:
+        [
+          "React 19 + TypeScript com Vite",
+          "Material UI, React Query e React Hook Form + Zod",
+          "NestJS, Node.js e APIs modulares",
+          "JWT/Passport, class-validator, Helmet e throttling",
+          "Prisma ORM para schema, migrations e consistência",
+          "AWS S3 e Resend para arquivos e emails transacionais",
+        ],
+      technologies: [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Material UI",
+        "React Query",
+        "NestJS",
+        "Node.js",
+        "Prisma",
+        "AWS S3",
+        "Resend",
+      ],
+      links: {
+        live: "https://sobre.membrus.dev.br/#",
+        repository: "https://github.com/Membrus/membrus-frontend",
+      },
+    },
+  ],
+  skills: [
+    {
+      title: "Front-end",
+      items: [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Material UI",
+        "React Query",
+        "React Hook Form",
+        "Zod",
+        "Styled Components",
+        "Redux",
+      ],
+    },
+    {
+      title: "Back-end & APIs",
+      items: [
+        "Node.js",
+        "NestJS",
+        "APIs",
+        "JWT",
+        "Passport",
+        "Prisma",
+        "Validação",
+      ],
+    },
+    {
+      title: "IA & automação",
+      items: [
+        "Workflows com IA",
+        "Agentes automatizados",
+        "Integrações",
+        "Automação de processos",
+      ],
+    },
+    {
+      title: "Arquitetura",
+      items: [
+        "Aplicações escaláveis",
+        "Performance",
+        "Design systems",
+        "Multi-tenancy",
+        "Segurança",
+        "Documentação técnica",
+      ],
+    },
+  ],
+  education: [
+    {
+      institution: "Centro Universitário IBMR",
+      degree: "Curso Superior de Tecnologia (CST)",
+      field: "Análise e Desenvolvimento de Sistemas",
+      period: "Jan 2026 — Jul 2028",
+      current: true,
+    },
+  ],
+};
