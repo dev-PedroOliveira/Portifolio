@@ -81,7 +81,7 @@ export const portfolio = {
       featured: true,
       brandColor: "#000000",
       brandText: "#FFFFFF",
-      brandAccent: "#43BCCD",
+      brandAccent: "#2F67D8",
       brandLogo: "/logos/shifting.png",
       summary:
         "Engenheiro front-end responsável pelo desenvolvimento e manutenção de aplicações web com React e TypeScript.",

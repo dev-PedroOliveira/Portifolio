@@ -384,8 +384,8 @@ button {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--violet);
-  box-shadow: 0 0 30px var(--violet);
+  background: var(--orbit-color, var(--violet));
+  box-shadow: 0 0 30px var(--orbit-color, var(--violet));
 }
 
 .hero__core {

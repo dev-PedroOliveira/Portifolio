@@ -54,6 +54,7 @@ export default function Home() {
                 "--orbit-duration": `${12 + index * 3}s`,
                 "--orbit-direction":
                   index % 2 === 0 ? "normal" : "reverse",
+                "--orbit-color": item.brandAccent,
               }}
             />
           ))}
