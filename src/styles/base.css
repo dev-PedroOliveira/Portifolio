@@ -1,0 +1,65 @@
+/* O que todas as páginas usam: base, menu, contato e utilidades. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; overflow-x: clip; line-height: 1.5; text-rendering: optimizeLegibility; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid #ff7f45; outline-offset: 3px; }
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; }
+section, footer { scroll-margin-top: 24px; }
+canvas { display: block; opacity: 0; transition: opacity 900ms ease; }
+canvas.pronto { opacity: 1; }
+
+:root { --linha: #2b2b30; --brasa: #ff7f45; }
+body { background: #060607; color: #f6f5f3; font-family: "Outfit Variable", sans-serif; font-size: 16px; }
+.suave { color: #a9a9b1; }
+h1, h2, h3 { font-family: "Instrument Serif", serif; font-weight: 400; }
+.area { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+.abertura { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 60px; align-items: end; padding: 146px 0 60px; }
+h1 { font-size: clamp(3.4rem, 8vw, 6.4rem); line-height: 0.95; }
+.abertura p { max-width: 460px; font-size: 1.1rem; }
+
+.resumo { max-width: 620px; font-size: 1.25rem; line-height: 1.5; }
+.botao { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; padding: 11px 20px; border-radius: 99px; background: #f6f5f3; color: #060607; }
+.botao:hover { background: var(--brasa); }
+
+.fim { display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: end; margin-bottom: 90px; padding: clamp(22px, 3vw, 38px); border-radius: 20px; background: #f6f5f3; color: #060607; }
+.fim h2 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 0.98; }
+.fim a { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #c9c8c6; }
+.fim a:hover { border-color: #060607; }
+.fim__email { display: flex; border-bottom: 1px solid #c9c8c6; }
+.fim__email a { flex: 1; border: 0; }
+.fim__email button { margin-left: 18px; padding: 0 0 0 18px; border: 0; border-left: 1px solid #c9c8c6; background: none; color: inherit; font: inherit; cursor: pointer; }
+.fim__email button:hover { color: #c2410c; }
+
+/* Cada parte só aparece com um leve deslize; a rolagem é a normal da página. */
+.surge { opacity: 0; transform: translateY(26px); transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--n, 0) * 70ms); }
+.surge.visto { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .surge { opacity: 1; transform: none; } }
+
+@media (max-width: 760px) {
+  .abertura { grid-template-columns: 1fr; padding: 110px 0 36px; }
+  .fim { grid-template-columns: 1fr; }
+}
+
+.barra { position: fixed; z-index: 40; top: 0; right: 0; left: 0; border-bottom: 1px solid transparent; transition: background 250ms, border-color 250ms; }
+.barra.rolou { border-color: #2b2b30; background: #060607; }
+.barra nav { display: flex; gap: 28px; width: min(1180px, 100% - 40px); margin-inline: auto; padding: 14px 0; }
+.barra a { padding: 6px 0; border-bottom: 1px solid transparent; }
+.barra .nome { margin-right: auto; white-space: nowrap; }
+.barra a:hover { color: #ff7f45; }
+.idiomas { display: flex; align-self: center; border: 1px solid #45454d; border-radius: 99px; }
+.idiomas button { padding: 3px 10px; border: 0; border-radius: 99px; background: none; color: #a9a9b1; font: inherit; font-size: 0.86rem; cursor: pointer; }
+.idiomas button:hover { color: #f6f5f3; }
+.idiomas button[aria-pressed="true"] { background: #f6f5f3; color: #060607; }
+.barra a[aria-current] { border-color: #ff7f45; color: #ff7f45; }
+/* No celular o contato fica só no fim de cada página, para o menu caber em uma linha. */
+@media (max-width: 760px) { .barra nav { gap: clamp(9px, 3.2vw, 14px); font-size: 0.95rem; } .barra .nome span, .barra .contato { display: none; } .idiomas button { padding: 3px 7px; font-size: 0.8rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; }
+}

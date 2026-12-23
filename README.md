@@ -1,6 +1,6 @@
 # Portfólio de Pedro Oliveira
 
-Portfólio interativo em React + JavaScript, construído com Vite.
+Portfólio interativo em React + JavaScript, construído com Vite e Three.js. O site abre em inglês e pode ser trocado para português.
 
 ## Executar localmente
 
@@ -17,20 +17,26 @@ npm run build
 
 ## Como atualizar o conteúdo
 
-Todo o conteúdo principal fica em `src/data/portfolio.js`.
+| O que mudar | Português | Inglês |
+| --- | --- | --- |
+| Experiências, projetos, habilidades e links | `src/data/portfolio.js` | `src/i18n/portfolioTranslations.js` |
+| Página Sobre | `src/i18n/about.js` | `src/i18n/about.js` |
+| Menu, botões e rótulos | `src/i18n/translations.js` | `src/i18n/translations.js` |
 
-- Nova experiência: adicione um objeto ao array `experiences`.
-- Novo projeto: adicione um objeto ao array `projects`.
-- Nova habilidade: adicione um item em um grupo de `skills`.
-- Novo curso: adicione um objeto ao array `education`.
-- Links: preencha `profile.links` ou `project.links`. Links vazios são ocultados.
-
-O arquivo foi organizado para que mudanças de conteúdo não exijam alterações nos componentes.
+- Experiência: `summary` e `highlights` aparecem no início (os três primeiros itens); `details` aparece na página Experiência. `pointColor` é a cor de destaque da empresa.
+- Projeto: `summary` e `mainTools` aparecem no início; `description`, `points` e `technologies` aparecem na página Projetos. Um projeto novo também precisa de um visual em `src/pages/Home.jsx` e em `src/pages/Projects.jsx`.
+- Links vazios são ocultados.
+- Capítulos da página Sobre: um capítulo novo também precisa de uma forma em `src/motion/sobre.js` e de uma cor em `src/i18n/about.js`.
 
 ## Arquitetura
 
-- `src/data/portfolio.js`: fonte única do conteúdo.
-- `src/components`: navegação, timeline e cards compartilhados.
-- `src/pages`: páginas e rotas da experiência.
-- `src/App.jsx`: configuração das rotas.
-- `src/styles.css`: tema, responsividade e animações.
+- `src/pages`: Início, Experiência, Projetos e Sobre.
+- `src/components`: menu, rodapé e peças compartilhadas.
+- `src/motion`: animações. Cada uma para sozinha quando a página é trocada.
+- `src/i18n`: textos e troca de idioma.
+- `src/styles`: um arquivo de estilo por página, mais `base.css` e `phone.css`.
+- `public/modelo/retrato.bin`: o retrato em pontos.
+
+## Publicação
+
+As páginas têm endereços próprios (`/experience`, `/projects`, `/about`). O `vercel.json` faz a Vercel devolver `index.html` para qualquer endereço; sem isso, recarregar uma dessas páginas daria erro 404.

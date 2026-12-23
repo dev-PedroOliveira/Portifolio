@@ -1,0 +1,39 @@
+/* Página de experiência. */
+.pg-experiencia {
+
+  .indice { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--linha); }
+  .indice a { padding: 18px 20px; }
+  .indice a:first-child { padding-left: 0; }
+  .indice a + a { border-left: 1px solid var(--linha); }
+  .indice strong { display: block; font: 400 1.5rem/1.2 "Instrument Serif", serif; }
+  .indice a:hover strong { color: var(--brasa); }
+
+  .empresa { display: grid; grid-template-columns: 380px 1fr; gap: 64px; padding: 84px 0; scroll-margin-top: 0; }
+  .empresa + .empresa { border-top: 1px solid var(--linha); }
+  .vista { position: relative; height: 380px; overflow: hidden; border: 1px solid var(--linha); border-radius: 20px; background: #0e0e11; }
+  .vista::before { content: ""; position: absolute; width: 150%; aspect-ratio: 1; border-radius: 50%; }
+  .vista.quente::before { right: 12%; bottom: 18%; background: radial-gradient(circle at 36% 30%, transparent 38%, rgb(150 84 52 / 0.32) 62%, rgb(226 134 88 / 0.6) 76%); }
+  .vista.fria::before { top: 34%; left: 14%; background: radial-gradient(circle at 62% 74%, transparent 40%, rgb(64 82 130 / 0.32) 66%, rgb(142 166 220 / 0.62) 84%); }
+  /* O logo comum só aparece se o navegador não desenhar os pontos. */
+  .vista img { position: absolute; inset: 0; width: 56%; margin: auto; visibility: hidden; }
+  .vista.sem-pontos img { visibility: visible; }
+  .vista canvas { position: relative; width: 100%; height: 100%; }
+  .ficha { margin: 20px 0 0; }
+  .ficha div { display: flex; justify-content: space-between; gap: 20px; padding: 9px 0; border-bottom: 1px solid var(--linha); }
+  .ficha dd { margin: 0; text-align: right; }
+  .empresa h2 { font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 1; }
+  .cargo { margin: 8px 0 24px; color: var(--marca); font-size: 1.1rem; }
+  .feitos { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 40px; margin-top: 40px; }
+  .feitos h3 { margin-bottom: 6px; font-size: 1.5rem; line-height: 1.2; }
+  .tecnologias { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 38px; }
+  .tecnologias li { padding: 6px 13px; border-radius: 3px; background: #17171b; }
+
+
+
+  @media (max-width: 1000px) { .empresa { grid-template-columns: 300px 1fr; gap: 40px; } .vista { height: 300px; } .feitos { grid-template-columns: 1fr; gap: 22px; } }
+  @media (max-width: 760px) {
+    .indice a { padding: 12px 10px; font-size: 0.86rem; }
+    .indice strong { font-size: 1.2rem; }
+    .empresa { grid-template-columns: 1fr; gap: 28px; padding: 52px 0; }
+  }
+}

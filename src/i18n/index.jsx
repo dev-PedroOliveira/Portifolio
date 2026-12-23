@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { portfolio } from "../data/portfolio";
 import { portfolioTranslations } from "./portfolioTranslations";
 import { uiTranslations } from "./translations";
@@ -42,31 +42,27 @@ export function getLocalizedPortfolio(language) {
 }
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(
-    () => localStorage.getItem("portfolio-language") ?? "pt",
+  // English is the default; the choice is stored only when the visitor makes one.
+  const [language, setCurrent] = useState(() =>
+    localStorage.getItem("portfolio-lang") === "pt" ? "pt" : "en",
   );
+  const setLanguage = useCallback((code) => {
+    localStorage.setItem("portfolio-lang", code);
+    setCurrent(code);
+  }, []);
 
   useEffect(() => {
-    localStorage.setItem("portfolio-language", language);
-    document.documentElement.lang =
-      language === "pt"
-        ? "pt-BR"
-        : language === "fr"
-          ? "fr-FR"
-          : language === "es"
-            ? "es-ES"
-            : "en-US";
+    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
   }, [language]);
 
   const value = useMemo(
     () => ({
       language,
       setLanguage,
-      t: (key) => uiTranslations[language]?.[key] ?? uiTranslations.pt[key] ?? key,
-      ui: uiTranslations[language] ?? uiTranslations.pt,
+      ui: uiTranslations[language],
       portfolio: getLocalizedPortfolio(language),
     }),
-    [language],
+    [language, setLanguage],
   );
 
   return (

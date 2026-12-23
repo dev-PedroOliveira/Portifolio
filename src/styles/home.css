@@ -1,0 +1,88 @@
+/* Página inicial: rosto e experiências em pontos, projetos e forma de trabalhar. */
+.pg-inicio {
+  h2 { font-size: 2rem; line-height: 1.1; }
+
+  /* O fundo e os pontos ficam parados na tela enquanto o rosto e as experiências passam. */
+  .palco { position: relative; overflow-x: clip; }
+  .camada { position: absolute; inset: 0; pointer-events: none; }
+  .camada > * { position: sticky; top: 0; width: 100%; height: 100svh; }
+  .fundo { z-index: 0; overflow: hidden; mask-image: linear-gradient(#000 62%, transparent); }
+  .sol, .lua { position: absolute; top: 0; left: 0; width: max(95vw, 120svh); aspect-ratio: 1; border-radius: 50%; will-change: transform; }
+  .sol { background: radial-gradient(circle at 36% 30%, transparent 38%, rgb(150 84 52 / 0.32) 62%, rgb(226 134 88 / 0.6) 76%); transform: translate(-5vw, -27svh) translate(-50%, -50%); }
+  .lua { background: radial-gradient(circle at 62% 74%, transparent 40%, rgb(64 82 130 / 0.32) 66%, rgb(142 166 220 / 0.62) 84%); transform: translate(96vw, 122svh) translate(-50%, -50%); }
+  .palco canvas { z-index: 2; cursor: crosshair; pointer-events: auto; }
+  .universo { position: relative; overflow-x: clip; }
+  .topo { position: relative; height: 100svh; min-height: 620px; }
+  .experiencia { height: 200svh; }
+  .experiencia:last-child { height: 175svh; }
+  .quadro-fixo { position: sticky; z-index: 3; top: 0; display: flex; align-items: center; height: 100svh; pointer-events: none; }
+  .texto { width: min(480px, 44%); pointer-events: auto; }
+  .texto h2, .cargo strong { transform-origin: left center; }
+  .etiqueta { position: absolute; padding: 8px 15px; border: 1px solid rgb(255 255 255 / 0.18); border-radius: 99px; background: rgb(18 18 22 / 0.72); font-size: 0.9rem; }
+  .etiqueta:nth-of-type(1) { top: 17%; right: 34%; }
+  .etiqueta:nth-of-type(2) { top: 24%; right: 1%; }
+  .etiqueta:nth-of-type(3) { bottom: 16%; right: 30%; }
+  .etiqueta:nth-of-type(4) { bottom: 22%; right: 2%; }
+  #experiencia { scroll-margin-top: -20svh; }
+  .experiencia h2 { font-size: clamp(3rem, 6vw, 5.4rem); line-height: 0.95; }
+  .cargo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; margin: 18px 0; padding-bottom: 14px; border-bottom: 1px solid var(--linha); }
+  .experiencia ul { display: grid; gap: 8px; margin-top: 16px; }
+  .experiencia li { padding-left: 18px; text-indent: -18px; }
+  .experiencia li::before { content: "—"; display: inline-block; width: 18px; color: var(--marca); text-indent: 0; }
+  .mais:hover { color: var(--marca); }
+  .mais { display: inline-flex; align-items: center; gap: 7px; margin-top: 20px; padding: 4px 0; border-bottom: 1px solid var(--marca); }
+        .topo h1 { position: absolute; z-index: 1; top: 108px; right: max(20px, 50% - 640px); left: max(20px, 50% - 640px); display: flex; justify-content: space-between; font-size: min(15.6vw, 236px); line-height: 0.8; letter-spacing: -0.035em; transform: scaleY(1.32); transform-origin: top; }
+  .lado { position: absolute; z-index: 3; bottom: 56px; pointer-events: none; }
+  .lado.e { left: max(20px, 50% - 590px); width: 300px; font: 400 2rem/1.12 "Instrument Serif", serif; }
+  .lado.d { right: max(20px, 50% - 590px); width: 270px; }
+
+  .quadro { border: 1px solid var(--linha); border-radius: 4px; }
+  .faixa { display: grid; grid-template-columns: 1fr 1fr; }
+  .faixa + .faixa { border-top: 1px solid var(--linha); }
+  .faixa > * { min-width: 0; padding: clamp(22px, 3vw, 38px); }
+  .faixa > * + * { border-left: 1px solid var(--linha); }
+  /* Projetos: dois blocos comuns, com um pouco de vida quando o mouse passa. */
+  .projetos { padding: 90px 0 60px; }
+  .projetos > h2 { margin-bottom: 26px; font-size: clamp(2.4rem, 4vw, 3.2rem); }
+  .blocos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .bloco { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--linha); border-radius: 20px; background: #0e0e11; transition: border-color 250ms; }
+  .bloco:hover { border-color: #55555e; }
+  .vista { position: relative; height: 400px; overflow: hidden; }
+  .vista.membrus { background: radial-gradient(ellipse at 50% 60%, #1d4ed8, #0f2a80 34%, #081440 60%, #050a1c 88%); }
+  .vista.morfos { background: radial-gradient(ellipse at 50% 45%, #2b323e, #171b22 58%, #0d0f13 92%); }
+  .bloco .info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px 26px 26px; border-top: 1px solid var(--linha); }
+  .bloco h3 { font-size: 2rem; line-height: 1.1; }
+  .bloco .info > p:not(.acoes) { margin: 8px 0 14px; }
+  .bloco .tecnologias { margin-bottom: 22px; font-size: 0.92rem; }
+  .bloco .acoes { margin-top: auto; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .acoes a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 99px; }
+  .acoes a:first-child { border-color: #f6f5f3; background: #f6f5f3; color: #060607; }
+  .acoes a:hover { border-color: var(--brasa); background: var(--brasa); color: #060607; }
+  .corpo { position: absolute; top: 22px; left: 50%; width: 330px; aspect-ratio: 520 / 1105; margin-left: -165px; }
+  .corpo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .raio-x { position: absolute; inset: 0; background: #0b0f18; clip-path: circle(92px at 50% 26%); }
+  .aro { position: absolute; top: 0; left: 0; width: 184px; height: 184px; border: 1.5px solid rgb(255 255 255 / 0.75); border-radius: 50%; box-shadow: 0 0 40px rgb(142 166 220 / 0.35); pointer-events: none; }
+  .metodo { display: grid; gap: 12px; margin-top: 22px; }
+  .ferramentas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .ferramentas li { padding: 6px 13px; background: #17171b; border-radius: 3px; }
+  .final { padding: 40px 0; }
+
+  @media (max-width: 860px) {
+    .topo h1 { top: 84px; flex-direction: column; font-size: 28vw; line-height: 0.86; transform: none; }
+    .topo h1 span + span { align-self: flex-end; }
+    .quadro-fixo { align-items: flex-end; padding-bottom: 84px; }
+    .texto { width: 100%; }
+    .etiqueta { display: none; }
+    .experiencia h2 { font-size: 3rem; }
+    .cargo { margin: 10px 0; padding-bottom: 10px; }
+    .experiencia ul { display: none; }
+    .projetos { padding: 60px 0 30px; }
+    .blocos { grid-template-columns: 1fr; }
+    .vista { height: 340px; }
+    .lado.e { right: 20px; bottom: 76px; left: 20px; width: auto; font-size: 1.7rem; }
+    .lado.d { display: none; }
+    .faixa { grid-template-columns: 1fr; }
+    .faixa > * + * { border-top: 1px solid var(--linha); border-left: 0; }
+  }
+}

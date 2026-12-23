@@ -1,0 +1,70 @@
+/* Página de projetos: um bloco por projeto, com as cores do produto. */
+.pg-projetos {
+  /* Cada projeto cabe inteiro em uma tela; o primeiro divide a tela com o título. */
+  .tela-cheia { display: flex; flex-direction: column; min-height: min(100svh, 940px); padding: 66px 0 22px; }
+  .cabeca { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 14px 0 12px; }
+  .cabeca h1 { font-size: 1.9rem; line-height: 1.2; }
+  .cabeca p { font-size: 0.95rem; }
+  .projeto { display: flex; flex: 1; flex-direction: column; scroll-margin-top: 80px; }
+  .tela-cheia:not(:first-child) { padding-top: 80px; }
+
+  .painel { position: relative; display: grid; flex: 1; grid-template-columns: 1fr 1fr; min-height: 310px; overflow: hidden; border: 1px solid var(--linha); border-radius: 20px; background: #0e0e11; }
+  .painel.morfos { border-color: #313843; background: radial-gradient(ellipse at 74% 44%, #2b323e, #171b22 52%, #0d0f13 82%); }
+  .painel.membrus { border-color: #1b2c66; background: radial-gradient(ellipse at 27% 50%, #1d4ed8, #0f2a80 28%, #081440 52%, #050a1c 78%); }
+  .painel > * { position: relative; z-index: 1; min-width: 0; }
+  .fala { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 20px clamp(24px, 4vw, 52px); }
+  .fala h2 { font-size: clamp(2.3rem, 4vw, 3.4rem); line-height: 1; }
+  .tipo { margin: 4px 0 14px; color: var(--marca); }
+  .fala .resumo { max-width: 500px; font-size: 1.05rem; }
+  .pontos { display: grid; gap: 6px; max-width: 500px; margin-top: 16px; color: #c9ccd4; }
+  .pontos li { position: relative; padding-left: 18px; }
+  .pontos li::before { content: ""; position: absolute; top: 0.6em; left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--marca); }
+  .tecnologias { max-width: 500px; margin-top: 16px; color: #a3a8b4; font-size: 0.92rem; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-top: 22px; }
+  .acoes .botao { margin: 0; }
+  .codigo { padding: 4px 0; border-bottom: 1px solid var(--marca); }
+  .codigo:hover { color: var(--marca); }
+
+  .visual { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 20px 0 18px; }
+  .membrus .visual { order: -1; }
+  .opcoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .opcoes button { padding: 6px 14px; border: 1px solid rgb(255 255 255 / 0.24); border-radius: 99px; background: rgb(5 10 28 / 0.7); color: inherit; font: inherit; font-size: 0.92rem; cursor: pointer; }
+  .opcoes button:hover { border-color: var(--marca); }
+  .opcoes button[aria-pressed="true"] { border-color: var(--marca); background: var(--marca); color: #060607; }
+  /* O corpo e o celular são medidos pela altura da cena, então sempre aparecem inteiros. */
+  .cena { position: relative; flex: 1; min-height: 0; max-height: 520px; container-type: size; touch-action: pan-y; --alto: min(94cqh, 480px); }
+  .anatomia { position: absolute; inset: calc((100cqh - var(--alto)) / 2) 0 auto; width: calc(var(--alto) * 520 / 1105); aspect-ratio: 520 / 1105; margin-inline: auto; }
+  .anatomia img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* O círculo no chão é o palco do próprio app. */
+  .chao { position: absolute; top: calc(50cqh + var(--alto) * 0.46); left: 50%; width: calc(var(--alto) * 0.62); height: calc(var(--alto) * 0.1); border: 1px solid rgb(255 255 255 / 0.28); border-radius: 50%; transform: translate(-50%, -50%); }
+  .chao::after { content: ""; position: absolute; inset: -14% -20%; border: 1px solid rgb(255 255 255 / 0.1); border-radius: 50%; }
+  .divisor { position: absolute; top: calc((100cqh - var(--alto)) / 2); left: 0; width: 1.5px; height: var(--alto); background: rgb(255 255 255 / 0.75); }
+  .divisor::after { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: #f6f5f3; transform: translate(-50%, -50%); }
+  .legenda { position: absolute; top: 50%; font-size: 0.92rem; }
+  .legenda.e { right: calc(50% + var(--alto) * 0.25 + 14px); }
+  .legenda.d { left: calc(50% + var(--alto) * 0.25 + 14px); }
+  .cena .palco-celular { --l: calc(var(--alto) * 0.44); top: calc((100cqh - var(--l) * 2.08) / 2); right: 0; left: 0; width: var(--l); margin-inline: auto; }
+  .cena .celular { padding: calc(var(--l) * 0.03); border-radius: calc(var(--l) * 0.16); }
+  .cena .celular::before { border-radius: calc(var(--l) * 0.16); }
+  .cena .celular::after { top: calc(var(--l) * 0.06); height: calc(var(--l) * 0.07); }
+  .cena .tela { border-radius: calc(var(--l) * 0.13); }
+  .cena .tela img:first-child { top: calc(var(--l) * 0.12); }
+
+
+  @media (max-width: 760px) {
+    /* No celular a imagem fica entre a apresentação e os detalhes. */
+    .tela-cheia { min-height: 0; padding-bottom: 34px; }
+    .cabeca p { display: none; }
+    .painel { display: flex; flex: none; flex-direction: column; padding: 20px 0; }
+    .fala, .visual { display: contents; }
+    .fala > * { position: relative; z-index: 1; margin-inline: 22px; }
+    .fala .resumo { font-size: 1rem; }
+    .tipo { margin-bottom: 8px; }
+    .cena { flex: none; order: 1; width: 100%; height: clamp(230px, 40svh, 340px); margin-top: 14px; }
+    .opcoes { position: relative; z-index: 1; order: 2; margin-top: 12px; }
+    .fala .pontos, .fala .tecnologias, .fala .acoes { order: 3; }
+    .fala .acoes { margin-top: 18px; }
+    .painel.morfos { background: radial-gradient(ellipse at 50% 48%, #2b323e, #171b22 52%, #0d0f13 82%); }
+    .painel.membrus { background: radial-gradient(ellipse at 50% 46%, #1d4ed8, #0f2a80 30%, #081440 56%, #050a1c 82%); }
+  }
+}

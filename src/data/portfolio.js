@@ -4,13 +4,12 @@ export const portfolio = {
     role: "Software Engineer",
     headline: "Construindo interfaces, automações e produtos que resolvem problemas reais.",
     summary:
-      "Engenheiro de software com experiência em aplicações web escaláveis e sistemas de automação com IA. Meu trabalho combina React, TypeScript, arquitetura de interfaces e desenvolvimento de produtos.",
+      "Engenheiro de software com experiência em aplicações web escaláveis e sistemas de automação com IA. Trabalho com React, TypeScript, Node.js, APIs e workflows com IA.",
     location: "Rio de Janeiro, Brasil",
-    availability: "Aberto a novas oportunidades",
     links: {
       linkedin: "https://www.linkedin.com/in/pedro-oliveira-639110350/",
       github: "https://github.com/dev-PedroOliveira",
-      email: "pedrooliveira.230603@gmail.com",
+      email: "pedropedrao2003@gmail.com",
     },
   },
   experiences: [
@@ -28,14 +27,32 @@ export const portfolio = {
       brandText: "#0D1012",
       brandAccent: "#FFC24D",
       brandLogo: "/logos/luma.png",
+      pointColor: "#FF9147",
       summary:
         "Parte do time de engenharia, apoiando o desenvolvimento de workflows com IA e soluções de automação para melhorar operações de saúde e a experiência do paciente.",
       highlights: [
-        "Implementação de soluções técnicas e melhorias baseadas nas necessidades do negócio.",
-        "Desenvolvimento de workflows com IA e agentes automatizados.",
-        "Integrações e melhorias de processos internos.",
-        "Troubleshooting e evolução contínua de pipelines de automação.",
-        "Documentação de workflows e processos técnicos.",
+        "Apoio ao desenvolvimento de workflows com IA e agentes automatizados, com foco em eficiência e escala.",
+        "Apoio na implementação de soluções técnicas, melhorias e customizações do produto conforme as necessidades do negócio.",
+        "Participação em integrações entre sistemas, na investigação de falhas e na melhoria contínua dos pipelines de automação.",
+        "Documentação de workflows e processos, em colaboração com engenheiros e outros times.",
+      ],
+      details: [
+        [
+          "Workflows com IA",
+          "Apoio o desenvolvimento de workflows com IA e agentes automatizados, com foco em eficiência operacional e escala."
+        ],
+        [
+          "Soluções para o negócio",
+          "Ajudo a implementar soluções técnicas, com melhorias e customizações do produto conforme as necessidades do negócio."
+        ],
+        [
+          "Integrações",
+          "Participo de integrações entre sistemas, da investigação de falhas e da melhoria contínua dos pipelines de automação."
+        ],
+        [
+          "Documentação",
+          "Documento workflows e processos técnicos para compartilhar conhecimento, junto com engenheiros e outros times."
+        ]
       ],
       technologies: ["IA", "Automação", "Workflows", "Integrações"],
     },
@@ -53,17 +70,38 @@ export const portfolio = {
       brandText: "#0D1012",
       brandAccent: "#7BC9FF",
       brandLogo: "/logos/membrus.png",
+      pointColor: "#74AFFF",
       summary:
-        "Co-fundador de uma plataforma B2B SaaS que ajuda igrejas a digitalizar a gestão de membros e substituir processos manuais por uma aplicação web centralizada e escalável.",
+        "Cofundei uma plataforma B2B SaaS que ajuda igrejas a digitalizar a gestão de membros, trocando processos manuais por uma aplicação web centralizada e escalável.",
       highlights: [
-        "Desenvolvimento e manutenção de aplicações responsivas com React e TypeScript.",
-        "Construção de dashboards, páginas administrativas, componentes reutilizáveis e formulários complexos.",
-        "Funcionalidades para cadastro de membros, solicitações, administração e comunicação.",
+        "Dashboards, telas administrativas, componentes reutilizáveis e formulários complexos com React 19, TypeScript, React Hook Form e Zod.",
+        "Back-end em NestJS, com APIs modulares, autenticação JWT/Passport e validação de dados.",
+        "Arquitetura multi-tenant com Prisma ORM, arquivos no AWS S3 e e-mails pelo Resend.",
         "Contribuição para decisões de produto, UX e evolução de um design system.",
+      ],
+      details: [
+        [
+          "Interface",
+          "Dashboards, telas administrativas, componentes reutilizáveis e formulários complexos com React Hook Form e Zod."
+        ],
+        [
+          "Funcionalidades",
+          "Cadastro de membros, pedidos de membresia, administração da igreja e fluxos de comunicação."
+        ],
+        [
+          "API e dados",
+          "Back-end em NestJS com JWT e Passport, arquitetura multi-tenant com Prisma ORM, arquivos no AWS S3 e e‑mails pelo Resend."
+        ],
+        [
+          "Produto",
+          "Participo das decisões de produto e de UX e da evolução do design system."
+        ]
       ],
       technologies: [
         "React",
         "TypeScript",
+        "NestJS",
+        "Prisma",
         "Material UI",
         "React Query",
         "Redux",
@@ -83,13 +121,31 @@ export const portfolio = {
       brandText: "#FFFFFF",
       brandAccent: "#2F67D8",
       brandLogo: "/logos/shifting.png",
+      pointColor: "#4BBFD3",
       summary:
-        "Engenheiro front-end responsável pelo desenvolvimento e manutenção de aplicações web com React e TypeScript.",
+        "Front-end no desenvolvimento e na manutenção de aplicações web com React e TypeScript, responsável por padronizar os estilos de um projeto legado.",
       highlights: [
-        "Padronização visual de um projeto legado com um tema global baseado em design tokens.",
-        "Construção e manutenção de interfaces e componentes.",
-        "Correção de bugs e melhorias de experiência do usuário.",
-        "Uso de Material UI e Styled Components para consistência e escalabilidade.",
+        "Tema global com design tokens, centralizando cores, tipografia e espaçamentos de uma aplicação legada.",
+        "Menos estilos duplicados e interface mais consistente com Material UI e Styled Components.",
+        "Correção da validação de telefones internacionais, incluindo países que usam o mesmo código.",
+      ],
+      details: [
+        [
+          "Tema global",
+          "Criei um tema com design tokens que centralizou cores, tipografia e espaçamentos de uma aplicação legada."
+        ],
+        [
+          "Menos duplicação",
+          "Reduzi estilos repetidos com Material UI e Styled Components, deixando a interface mais consistente e fácil de manter."
+        ],
+        [
+          "Telefones internacionais",
+          "Investiguei e corrigi falhas na validação de números de vários países, incluindo os que usam o mesmo código."
+        ],
+        [
+          "Interfaces em produção",
+          "Construí e mantive componentes, corrigi bugs e melhorei a experiência de uso."
+        ]
       ],
       technologies: [
         "React",
@@ -102,9 +158,9 @@ export const portfolio = {
   ],
   projects: [
     {
-      slug: "atlas-anatomico-3d",
-      name: "Atlas Anatômico 3D",
-      eyebrow: "Visualizador educacional 3D",
+      slug: "morfos-3d",
+      name: "Morfos 3D",
+      eyebrow: "Atlas anatômico 3D interativo",
       period: "Dez 2026 — Atual",
       featured: true,
       heroOrbit: true,
@@ -112,25 +168,33 @@ export const portfolio = {
       brandColor: "#2B1459",
       brandAccent: "#8B5CF6",
       brandSecondary: "#C4B5FD",
+      image: "/projects/morfos.webp",
+      mainTools: ["React", "Three.js", "Gemini API", "GitHub Actions"],
       summary:
-        "Visualizador web interativo de anatomia humana em 3D para estudo em notebooks, tablets e celulares.",
+        "Atlas de anatomia humana em 3D, open source, com cinco sistemas do corpo, cortes em tempo real, quiz e tutor de IA.",
       description:
-        "Aplicação educacional que reúne camadas anatômicas reais, navegação 3D, pontos de referência e ferramentas de estudo em uma experiência responsiva.",
+        "Atlas de anatomia humana para estudantes e profissionais de saúde. Funciona no computador, no tablet e no celular, e pode ser instalado para uso offline.",
+      points: [
+        "Cinco camadas: ossos, músculos, vasos, nervos e órgãos.",
+        "Cortes em tempo real, laboratório de dissecação e quiz.",
+        "Tutor de IA que leva da resposta direto à estrutura no modelo.",
+        "Nomes em português, inglês e latim."
+      ],
       challenge:
         "Transformar modelos anatômicos complexos em uma interface acessível, rápida e útil para estudo em diferentes dispositivos.",
       solution:
-        "Uma aplicação React com Three.js e React Three Fiber, carregamento sob demanda de modelos GLB comprimidos com Draco, navegação por câmera e ferramentas de estudo.",
+        "Uma aplicação React com Three.js e React Three Fiber, modelos GLB comprimidos com Draco e carregados sob demanda, e um tutor de IA que leva da resposta direto à estrutura no modelo 3D.",
       impact:
-        "O projeto entrega uma experiência interativa com camadas de ossos, músculos, vasos e órgãos, além de tradução para português, inglês e terminologia anatômica em latim.",
-      architecture:
-        [
-          "React 19 com Vite",
-          "Three.js e React Three Fiber para renderização 3D",
-          "React Drei para controles e recursos da cena",
-          "Modelos GLB com compressão Draco e carregamento sob demanda",
-          "Camadas anatômicas, marcadores e foco automático de câmera",
-          "Interface responsiva com ferramentas de estudo e tradução",
-        ],
+        "Cinco camadas (ossos, músculos, vasos, nervos e órgãos), cortes anatômicos em tempo real, laboratório de dissecação e quiz, com nomenclatura em português, inglês e latim.",
+      architecture: [
+        "React 19 com Vite e Tailwind CSS",
+        "Three.js, React Three Fiber e Drei para a cena 3D",
+        "Modelos GLB com compressão Draco e carregamento sob demanda",
+        "Planos de corte sagital, coronal e axial em tempo real",
+        "Tutor de IA com Gemini, via função serverless e streaming",
+        "PWA instalável com funcionamento offline",
+        "CI com GitHub Actions e testes unitários",
+      ],
       technologies: [
         "React",
         "Three.js",
@@ -139,12 +203,12 @@ export const portfolio = {
         "Vite",
         "Tailwind CSS",
         "Draco",
-        "GLB",
+        "Gemini API",
+        "PWA",
       ],
       links: {
-        live: "https://atlas-anatomico-3d-ten.vercel.app/",
-        repository:
-          "https://github.com/dev-PedroOliveira/atlas-anatomico-3d",
+        live: "https://morfos-3d.vercel.app/",
+        repository: "https://github.com/dev-PedroOliveira/morfos-3d",
       },
     },
     {
@@ -158,10 +222,17 @@ export const portfolio = {
       brandAccent: "#529BFF",
       brandSecondary: "#7BC9FF",
       brandLogo: "/logos/membrus.png",
+      image: "/projects/membrus.webp",
+      mainTools: ["React", "TypeScript", "NestJS", "Prisma"],
       summary:
         "Plataforma para gestão de membros, comunicação e administração de igrejas.",
       description:
         "Co-fundei e desenvolvi o Membrus com meu irmão. Em nosso primeiro mês, alcançamos clientes pagantes em diferentes regiões do Brasil, com o produto já validado em produção.",
+      points: [
+        "Reúne o que antes dependia de tarefas manuais e ferramentas separadas.",
+        "Gestão de membros, comunicação e administração da igreja.",
+        "Aplicação multi-tenant, com APIs modulares em NestJS."
+      ],
       challenge:
         "Centralizar processos que antes dependiam de tarefas manuais e ferramentas desconectadas, criando uma experiência simples para administradores e membros.",
       solution:
@@ -191,57 +262,76 @@ export const portfolio = {
       ],
       links: {
         live: "https://sobre.membrus.dev.br/#",
-        repository: "https://github.com/Membrus/membrus-frontend",
+        repository: "",
       },
     },
   ],
   skills: [
     {
+      title: "Linguagens",
+      items: [
+        "JavaScript",
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "Java",
+        "Python"
+      ]
+    },
+    {
       title: "Front-end",
       items: [
         "React",
-        "TypeScript",
-        "JavaScript",
-        "Material UI",
+        "Redux",
         "React Query",
         "React Hook Form",
-        "Zod",
+        "Vite",
+        "Material UI",
         "Styled Components",
-        "Redux",
-      ],
+        "Tailwind CSS",
+        "Three.js",
+        "WebGL",
+        "PWA"
+      ]
     },
     {
-      title: "Back-end & APIs",
+      title: "Back-end",
       items: [
         "Node.js",
         "NestJS",
-        "APIs",
+        "APIs REST",
         "JWT",
         "Passport",
-        "Prisma",
-        "Validação",
-      ],
+        "Prisma ORM"
+      ]
     },
     {
-      title: "IA & automação",
+      title: "IA",
       items: [
         "Workflows com IA",
         "Agentes automatizados",
-        "Integrações",
-        "Automação de processos",
-      ],
+        "Google Gemini API"
+      ]
     },
     {
-      title: "Arquitetura",
+      title: "Nuvem",
       items: [
-        "Aplicações escaláveis",
-        "Performance",
-        "Design systems",
-        "Multi-tenancy",
-        "Segurança",
-        "Documentação técnica",
-      ],
+        "AWS S3",
+        "Vercel",
+        "Resend",
+        "Docker (básico)"
+      ]
     },
+    {
+      title: "Time",
+      items: [
+        "Git",
+        "GitHub",
+        "Revisão de código",
+        "GitHub Actions",
+        "Figma"
+      ]
+    }
   ],
   education: [
     {
