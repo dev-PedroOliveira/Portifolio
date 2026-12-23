@@ -51,12 +51,14 @@ h1 { font-size: clamp(3.4rem, 8vw, 6.4rem); line-height: 0.95; }
 .barra a { padding: 6px 0; border-bottom: 1px solid transparent; }
 .barra .nome { margin-right: auto; white-space: nowrap; }
 .barra a:hover { color: #ff7f45; }
-.idioma { display: flex; align-items: center; gap: 7px; min-height: 40px; margin-block: -2px; padding: 0 16px 0 12px; border: 0; border-radius: 99px; background: #f6f5f3; color: #060607; font: inherit; cursor: pointer; touch-action: manipulation; }
-.idioma:hover { background: #ff7f45; }
+/* Igual aos links do menu; o ::after só aumenta a área de toque. */
+.idioma { position: relative; padding: 6px 0; border: 0; border-bottom: 1px solid transparent; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+.idioma::after { content: ""; position: absolute; inset: -6px -12px -6px -4px; }
+.idioma:hover { color: #ff7f45; }
 .idioma__sigla { display: none; }
 .barra a[aria-current] { border-color: #ff7f45; color: #ff7f45; }
 /* No celular o contato fica só no fim de cada página, para o menu caber em uma linha. */
-@media (max-width: 760px) { .barra nav { gap: clamp(9px, 3vw, 14px); font-size: 0.95rem; } .barra .nome span, .barra .contato { display: none; } .idioma { gap: 3px; padding: 0 9px 0 7px; } .idioma__nome { display: none; } .idioma__sigla { display: inline; } }
+@media (max-width: 760px) { .barra nav { gap: clamp(9px, 3vw, 14px); font-size: 0.95rem; } .barra .nome span, .barra .contato { display: none; } .idioma__nome { display: none; } .idioma__sigla { display: inline; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
