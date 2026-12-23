@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useLanguage } from "../i18n";
 import { languages } from "../i18n/translations";
 import Footer from "./Footer";
+import Icon from "./Icon";
 
 export default function Layout() {
   const { language, setLanguage, ui } = useLanguage();
@@ -48,6 +49,7 @@ export default function Layout() {
             aria-label={other.name}
             onClick={() => setLanguage(other.code)}
           >
+            <Icon name="globe" size={15} />
             <span className="idioma__nome">{other.name}</span>
             <span className="idioma__sigla">{other.label}</span>
           </button>
