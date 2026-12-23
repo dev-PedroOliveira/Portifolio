@@ -3,11 +3,13 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useLanguage } from "../i18n";
 import { languages } from "../i18n/translations";
 import Footer from "./Footer";
+import Icon from "./Icon";
 
 export default function Layout() {
   const { language, setLanguage, ui } = useLanguage();
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const other = languages.find((item) => item.code !== language);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
@@ -39,20 +41,18 @@ export default function Layout() {
           <Link className="contato" to="#contact">
             {ui.contact}
           </Link>
-          <div className="idiomas" role="group" aria-label={ui.languageLabel}>
-            {languages.map((item) => (
-              <button
-                key={item.code}
-                type="button"
-                lang={item.code}
-                aria-label={item.name}
-                aria-pressed={item.code === language}
-                onClick={() => setLanguage(item.code)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+          {/* Shows the language the visitor will get, written in that language. */}
+          <button
+            className="idioma"
+            type="button"
+            lang={other.code}
+            aria-label={other.name}
+            onClick={() => setLanguage(other.code)}
+          >
+            <Icon name="globe" />
+            <span className="idioma__nome">{other.name}</span>
+            <span className="idioma__sigla">{other.label}</span>
+          </button>
         </nav>
       </header>
       <Outlet />

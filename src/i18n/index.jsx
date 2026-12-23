@@ -41,14 +41,24 @@ export function getLocalizedPortfolio(language) {
   };
 }
 
+function readChoice() {
+  try {
+    return localStorage.getItem("portfolio-lang") === "pt" ? "pt" : "en";
+  } catch {
+    return "en";
+  }
+}
+
 export function LanguageProvider({ children }) {
   // English is the default; the choice is stored only when the visitor makes one.
-  const [language, setCurrent] = useState(() =>
-    localStorage.getItem("portfolio-lang") === "pt" ? "pt" : "en",
-  );
+  const [language, setCurrent] = useState(readChoice);
   const setLanguage = useCallback((code) => {
-    localStorage.setItem("portfolio-lang", code);
     setCurrent(code);
+    try {
+      localStorage.setItem("portfolio-lang", code);
+    } catch {
+      // Storage blocked by the browser: the switch still works, it is just not remembered.
+    }
   }, []);
 
   useEffect(() => {

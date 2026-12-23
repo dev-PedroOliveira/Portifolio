@@ -1,5 +1,6 @@
 /* Página sobre: lente, história em capítulos e demonstrações. */
 .pg-sobre {
+  overflow-x: clip;
   --tema: #ff7f45;
 
   /* Abertura: a mesma frase em duas camadas; a lente mostra a de dentro. */
