@@ -43,7 +43,8 @@ export function movimento(pagina, signal, etapa) {
   };
   const posicaoNatural = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
 
-  let antes = performance.now(), topoV = 0, cena = 0;
+  const canvas = pagina.querySelector("canvas");
+  let antes = performance.now(), topoV = 0, cena = 0, rolado = scrollY;
   const quadro = (agora) => {
     if (signal.aborted) return;
     const dt = limitar((agora - antes) / 1000, 0, 0.05), segue = 1 - Math.exp(-11 * dt), h = innerHeight;
@@ -52,14 +53,20 @@ export function movimento(pagina, signal, etapa) {
     mouse.sx = mix(mouse.sx, mouse.x, segue * 0.5);
     mouse.sy = mix(mouse.sy, mouse.y, segue * 0.5);
 
+    // Quanto a rolagem suavizada está atrás da real: com ela os textos deslizam, mesmo com a rodinha pulando de 100 em 100.
+    rolado = mix(rolado, scrollY, segue);
+    const atraso = rolado - scrollY;
+
     // Abertura: o nome fica parado e se apaga enquanto os pontos dele caem no mar.
     topoV = mix(topoV, limitar(scrollY / (h * 0.85)), segue);
     const t = topoV;
-    nome.style.opacity = (1 - curva((t - 0.08) / 0.26)).toFixed(3);
-    aplicar(lados[0], -t * 160, t * h * 0.2, 1 - t * 0.2, 1 - curva(t * 1.8));
-    aplicar(lados[1], t * 120, -t * 90, 1, 1 - curva(t * 2.2));
+    // Se a pessoa rola antes de os pontos ficarem prontos, o nome espera por eles.
+    const espera = !canvas.matches(".pronto, .falhou");
+    if (!espera) nome.style.opacity = (1 - curva((t - 0.08) / 0.26)).toFixed(3);
+    aplicar(lados[0], -t * 160, t * h * 0.2 - atraso, 1 - t * 0.2, 1 - curva(t * 2.8));
+    aplicar(lados[1], t * 120, -t * 90 - atraso, 1, 1 - curva(t * 2.8));
 
-    etapa.avancar(dt);
+    if (!espera) etapa.avancar(dt);
     capitulos.forEach((c, i) => {
       const r = c.el.getBoundingClientRect();
       const ultimo = i === capitulos.length - 1;
@@ -68,7 +75,7 @@ export function movimento(pagina, signal, etapa) {
       c.sai = ultimo ? mix(c.sai, limitar((-r.top - (r.height - h) + 0.22 * h) / (0.8 * h)), segue) : limitar((etapa.valor - i - 1) / 0.36);
       if (r.top > h * 1.2 || r.bottom < -h * 0.2) return;
       // Enquanto a empresa está na tela, texto e etiquetas sobem de leve com a rolagem: nada fica parado.
-      const passeio = limitar(-r.top / h, -0.4, 1.1) - 0.5;
+      const passeio = limitar((atraso - r.top) / h, -0.4, 1.1) - 0.5;
       c.texto.style.transform = `translate3d(0, ${(-passeio * 70 * estreito).toFixed(1)}px, 0)`;
       c.partes.forEach((el, n) => {
         const j = jeitos[el.dataset.mov], a = 1 - curva((entra - j.atraso) / (1 - 0.48));

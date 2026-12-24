@@ -38,51 +38,55 @@ async function pontosDoLogo(src, total) {
   const pos = new Float32Array(total * 3), cor = new Uint8Array(total * 4);
   for (let n = 0; n < total; n++) {
     const i = dentro[(Math.random() * dentro.length) | 0], x = i % L, y = (i / L) | 0, tras = Math.random() < 0.22;
-    pos.set([(x + Math.random() - (x0 + x1 + 1) / 2) * escala, ((y0 + y1 + 1) / 2 - y - Math.random()) * escala, (tras ? -1 : 1) * relevo(i) * 0.17], n * 3);
-    let [r, g, b] = [px[i * 4], px[i * 4 + 1], px[i * 4 + 2]];
-    if (0.3 * r + 0.59 * g + 0.11 * b < 60) [r, g, b] = [240, 226, 210]; // preto some no fundo escuro
+    pos[n * 3] = (x + Math.random() - (x0 + x1 + 1) / 2) * escala;
+    pos[n * 3 + 1] = ((y0 + y1 + 1) / 2 - y - Math.random()) * escala;
+    pos[n * 3 + 2] = (tras ? -1 : 1) * relevo(i) * 0.17;
+    let r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
+    if (0.3 * r + 0.59 * g + 0.11 * b < 60) { r = 240; g = 226; b = 210; } // preto some no fundo escuro
     const inclina = limitar(0.86 + (relevo(i + L) - relevo(i - L)) * -1.6 + (relevo(i - 1) - relevo(i + 1)) * -1.2, 0.4, 1.12) * (tras ? 0.45 : 1);
-    cor.set([r, g, b].map((v) => Math.min(255, v * inclina)).concat(255), n * 4);
+    cor[n * 4] = Math.min(255, r * inclina);
+    cor[n * 4 + 1] = Math.min(255, g * inclina);
+    cor[n * 4 + 2] = Math.min(255, b * inclina);
+    cor[n * 4 + 3] = 255;
   }
   return { pos, cor };
 }
 
 // Lê o nome que está escrito na página e devolve pontos exatamente em cima das letras.
 function pontosDoNome(titulo, w, h, un, total, pos) {
-  const tela = Object.assign(document.createElement("canvas"), { width: w, height: h }), ctx = tela.getContext("2d", { willReadFrequently: true });
   const estilo = getComputedStyle(titulo), esticado = new DOMMatrix(estilo.transform).d, caixa = titulo.getBoundingClientRect(), fixo = parseFloat(estilo.top);
+  // Só a faixa da tela onde o nome está, com folga para as letras que passam da linha.
+  const folga = caixa.height * 0.3, topo = Math.max(0, Math.floor(fixo - folga)), alto = Math.ceil(caixa.height + folga * 2);
+  const tela = Object.assign(document.createElement("canvas"), { width: w, height: alto }), ctx = tela.getContext("2d", { willReadFrequently: true });
   ctx.font = `${estilo.fontSize} "Instrument Serif"`;
   ctx.letterSpacing = estilo.letterSpacing;
   for (const parte of titulo.children) {
     const r = parte.getBoundingClientRect(), m = ctx.measureText(parte.textContent);
     const linha = (r.height / esticado + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
-    ctx.setTransform(1, 0, 0, esticado, r.left, fixo + r.top - caixa.top);
+    ctx.setTransform(1, 0, 0, esticado, r.left, fixo - topo + r.top - caixa.top);
     ctx.fillText(parte.textContent, 0, linha);
   }
-  const px = ctx.getImageData(0, 0, w, h).data, dentro = [];
-  for (let i = 0; i < w * h; i++) if (px[i * 4 + 3] > 140) dentro.push(i);
+  const px = ctx.getImageData(0, 0, w, alto).data, dentro = [];
+  for (let i = 0; i < w * alto; i++) if (px[i * 4 + 3] > 140) dentro.push(i);
   if (!dentro.length) return;
   for (let n = 0; n < total; n++) {
     const i = dentro[(Math.random() * dentro.length) | 0];
-    pos.set([((i % w) + Math.random() - w / 2) * un, CENTRO + (h / 2 - ((i / w) | 0) - Math.random()) * un, 0], n * 3);
+    pos[n * 3] = ((i % w) + Math.random() - w / 2) * un;
+    pos[n * 3 + 1] = CENTRO + (h / 2 - topo - ((i / w) | 0) - Math.random()) * un;
   }
 }
 
 export async function nuvem(canvas, signal, { titulo, logos = [], etapa } = {}) {
   const pequeno = innerWidth < 700, total = pequeno ? 57000 : 95000;
-  const [formas] = await Promise.all([Promise.all(logos.map((src) => pontosDoLogo(src, total))), document.fonts.load('100px "Instrument Serif"', "Pedro")]);
-  if (signal.aborted) return;
   const geometria = new THREE.BufferGeometry();
   // position guarda o lugar de cada ponto nas letras do nome; só os primeiros (letra = 1) saem de lá.
   const doNome = Math.round(total * 0.3);
   const nome = new THREE.BufferAttribute(new Float32Array(total * 3), 3);
   geometria.setAttribute("position", nome);
-  geometria.setAttribute("letra", new THREE.BufferAttribute(Float32Array.from({ length: total }, (_, i) => (i < doNome ? 1 : 0)), 1));
-  geometria.setAttribute("acaso", new THREE.BufferAttribute(Float32Array.from({ length: total * 4 }, Math.random), 4));
-  formas.forEach((forma, i) => {
-    geometria.setAttribute(`pos${i}`, new THREE.BufferAttribute(forma.pos, 3));
-    geometria.setAttribute(`cor${i}`, new THREE.BufferAttribute(forma.cor, 4, true));
-  });
+  geometria.setAttribute("letra", new THREE.BufferAttribute(new Float32Array(total).fill(1, 0, doNome), 1));
+  const acaso = new Float32Array(total * 4);
+  for (let i = 0; i < acaso.length; i++) acaso[i] = Math.random();
+  geometria.setAttribute("acaso", new THREE.BufferAttribute(acaso, 4));
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -96,7 +100,7 @@ export async function nuvem(canvas, signal, { titulo, logos = [], etapa } = {}) 
     laranja: { value: new THREE.Color(1, 0.3, 0.08) }, azul: { value: new THREE.Color(0.22, 0.38, 1) },
   };
   const passagem = (i) => `{
-        float e = clamp(etapa - ${i}., 0., 1.), brilho = .5, some = 1., sai = 0., chega = 0.;
+        float e = ${i ? `pow(clamp(etapa - ${i}., 0., 1.), .72)` : "clamp(etapa, 0., 1.)"}, brilho = .5, some = 1., sai = 0., chega = 0.;
         vec3 centro = logo[3].xyz, de = ${i ? `(logo * vec4(pos${i - 1}, 1.)).xyz` : "position"}, para = (logo * vec4(pos${i}, 1.)).xyz;
         ${semMovimento && i ? "chega = e; p = mix(de, para, e);" : transicoes[i]}
         p += (fract(sin(acaso.wxy * 917. + acaso.xyw * 311.) * 4375.) - .5) * sai * (1. - chega) * .07;
@@ -109,14 +113,14 @@ export async function nuvem(canvas, signal, { titulo, logos = [], etapa } = {}) 
     uniforms, transparent: true, depthWrite: false,
     vertexShader: `
       attribute vec4 acaso; attribute float letra;
-      ${formas.map((_, i) => `attribute vec3 pos${i}; attribute vec4 cor${i};`).join("\n")}
+      ${logos.map((_, i) => `attribute vec3 pos${i}; attribute vec4 cor${i};`).join("\n")}
       uniform float tempo, soltura, etapa, agito, aparece, proporcao, tamanho, vao, largo; uniform vec2 mouse, rumo; uniform mat4 logo; uniform vec3 laranja, azul;
       varying vec3 tom; varying float alfa;
       ${funcoes}
       void main() {
         vec3 dir = normalize(acaso.xyz - .5), p;
         float u = acaso.x, v = acaso.y, s = acaso.z;
-        ${formas.map((_, i) => (i < formas.length - 1 ? `if (etapa <= ${i + 1}.) ` : "") + passagem(i)).join(" else ")}
+        ${logos.map((_, i) => (i < logos.length - 1 ? `if (etapa <= ${i + 1}.) ` : "") + passagem(i)).join(" else ")}
         p.z += sin(tempo * 1.3 + acaso.w * 6.28) * .008;
 
         float solto = smoothstep(acaso.w * .45, .55 + acaso.w * .45, soltura);
@@ -142,11 +146,26 @@ export async function nuvem(canvas, signal, { titulo, logos = [], etapa } = {}) 
   }));
   pontos.frustumCulled = false;
   cena.add(pontos);
+  aoSair(signal, () => { renderer.setAnimationLoop(null); geometria.dispose(); renderer.dispose(); renderer.forceContextLoss(); });
+
+  // A placa de vídeo prepara o desenho sem parar a página, enquanto os logos viram pontos.
+  const [formas] = await Promise.all([
+    Promise.all(logos.map((src) => pontosDoLogo(src, total))),
+    renderer.compileAsync(cena, camera),
+    document.fonts.load('100px "Instrument Serif"', "Pedro"),
+  ]);
+  if (signal.aborted) return;
+  formas.forEach((forma, i) => {
+    geometria.setAttribute(`pos${i}`, new THREE.BufferAttribute(forma.pos, 3));
+    geometria.setAttribute(`cor${i}`, new THREE.BufferAttribute(forma.cor, 4, true));
+  });
 
   const lugar = new THREE.Vector3(), giro = new THREE.Euler(), quat = new THREE.Quaternion(), escala = new THREE.Vector3(1, 1, 1);
+  let medida = "";
   const ajustar = () => {
     const { clientWidth: w, clientHeight: h } = canvas;
-    if (!w || !h) return;
+    if (!w || !h || medida === `${w}x${h}`) return;
+    medida = `${w}x${h}`;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -177,7 +196,9 @@ export async function nuvem(canvas, signal, { titulo, logos = [], etapa } = {}) 
     alvo.y = limitar(cursor.y, -1, 1);
     alvo.ativo = true;
   }, { passive: true, signal });
-  let visivel = true, soltarAte = 0, tempo = 0;
+  let visivel = true, soltarAte = 0, tempo = 0, rolado = scrollY / innerHeight;
+  // Os pontos chegam de perto; se a pessoa já está rolando, aparecem direto no lugar.
+  if (uniforms.soltura.value) uniforms.soltura.value = scrollY > 10 ? 0 : 0.55;
   observar(canvas, signal, (dentro) => (visivel = dentro));
   canvas.addEventListener("click", () => (soltarAte = tempo + 0.7));
 
@@ -200,13 +221,13 @@ export async function nuvem(canvas, signal, { titulo, logos = [], etapa } = {}) 
 
     const olhar = alvo.ativo || semMovimento ? alvo : { x: Math.sin(t * 0.6) * 0.6, y: Math.sin(t * 0.43) * 0.3 };
     // O logo também gira com a rolagem, então a página responde mesmo com ele já formado.
-    const rolagem = semMovimento ? 0 : Math.sin((scrollY / innerHeight - 2.15) * 2.73) * 0.4;
+    rolado = suavizar(rolado, scrollY / innerHeight, 9, dt);
+    const rolagem = semMovimento ? 0 : Math.sin((rolado - 2.15) * 2.73) * 0.4;
     giro.y = suavizar(giro.y, olhar.x * 0.6 + rolagem + (semMovimento ? 0 : Math.sin(t * 0.7) * 0.22), 6, dt);
     giro.x = suavizar(giro.x, -olhar.y * 0.3, 4, dt);
     uniforms.logo.value.compose(lugar, quat.setFromEuler(giro), escala);
     renderer.render(cena, camera);
   });
-  aoSair(signal, () => { renderer.setAnimationLoop(null); geometria.dispose(); renderer.dispose(); renderer.forceContextLoss(); });
 }
 
 // Um logo em pontos, sozinho: gira de leve e abre onde o mouse passa.

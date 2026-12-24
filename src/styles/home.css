@@ -10,7 +10,7 @@
   .sol, .lua { position: absolute; top: 0; left: 0; width: max(95vw, 120svh); aspect-ratio: 1; border-radius: 50%; will-change: transform; }
   .sol { background: radial-gradient(circle at 36% 30%, transparent 38%, rgb(150 84 52 / 0.32) 62%, rgb(226 134 88 / 0.6) 76%); transform: translate(-5vw, -27svh) translate(-50%, -50%); }
   .lua { background: radial-gradient(circle at 62% 74%, transparent 40%, rgb(64 82 130 / 0.32) 66%, rgb(142 166 220 / 0.62) 84%); transform: translate(96vw, 122svh) translate(-50%, -50%); }
-  .palco canvas { z-index: 2; cursor: crosshair; pointer-events: auto; }
+  .palco canvas { z-index: 2; cursor: crosshair; pointer-events: auto; transition-duration: 250ms; }
   .universo { position: relative; overflow-x: clip; }
   /* As alturas definem quanto se rola em cada transformação: mais altura, mais devagar. */
   .topo { --tela: max(100svh, 620px); position: relative; height: calc(var(--tela) + 70svh); padding-top: 24svh; }

@@ -9,6 +9,10 @@ import { etapas } from "../motion/etapas";
 import { movimento } from "../motion/movimento";
 import { blocos } from "../motion/projetos";
 
+const loadCloud = () => import("../motion/nuvem");
+// On a direct visit, fetch the points while React is still building the page.
+if (location.pathname === "/") loadCloud().catch(() => {});
+
 async function start(page, signal) {
   const etapa = etapas([...page.querySelectorAll(".experiencia")]);
   movimento(page, signal, etapa);
@@ -17,7 +21,7 @@ async function start(page, signal) {
 
   const canvas = page.querySelector("canvas");
   try {
-    const { nuvem } = await import("../motion/nuvem");
+    const { nuvem } = await loadCloud();
     await nuvem(canvas, signal, {
       titulo: page.querySelector("h1"),
       logos: canvas.dataset.logos.split(","),
@@ -26,7 +30,9 @@ async function start(page, signal) {
     if (!signal.aborted) canvas.classList.add("pronto");
   } catch (error) {
     // Without WebGL the page still works, just without the points.
-    if (!signal.aborted) console.error(error);
+    if (signal.aborted) return;
+    canvas.classList.add("falhou");
+    console.error(error);
   }
 }
 

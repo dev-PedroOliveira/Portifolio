@@ -21,21 +21,29 @@ export function aoMedir(el, signal, fn) {
   fn();
 }
 
-// A primeira vez que o navegador desenha um trecho pesado custa alguns quadros. Aqui isso acontece logo no
-// carregamento, com uma cópia quase transparente dele, para a rolagem não travar quando chegar no verdadeiro.
+// A primeira vez que o navegador desenha um trecho pesado custa alguns quadros. Aqui isso acontece com uma cópia
+// quase transparente dele, num momento em que ninguém está rolando, para a página não travar quando chegar no verdadeiro.
 let aquecido = false;
 export async function aquecer(el, signal) {
   await Promise.allSettled([...el.querySelectorAll("img")].map((img) => img.decode()));
-  if (aquecido || signal.aborted || scrollY > innerHeight) return;
-  aquecido = true;
-  const copia = el.cloneNode(true);
-  copia.inert = true;
-  copia.classList.add("aquecendo");
-  copia.style.width = `${el.offsetWidth}px`;
-  el.closest("main").append(copia);
-  let quadros = 0;
-  const passo = () => (++quadros < 12 && !signal.aborted ? requestAnimationFrame(passo) : copia.remove());
-  requestAnimationFrame(passo);
+  let ultima = scrollY, paradoDesde = performance.now();
+  const relogio = setInterval(() => {
+    const agora = performance.now();
+    if (scrollY !== ultima) { ultima = scrollY; paradoDesde = agora; }
+    const chegou = el.getBoundingClientRect().top < innerHeight;
+    if (aquecido || chegou || signal.aborted) return clearInterval(relogio);
+    if (agora - paradoDesde < 700) return;
+    aquecido = true;
+    clearInterval(relogio);
+    const copia = el.cloneNode(true);
+    copia.inert = true;
+    copia.classList.add("aquecendo");
+    copia.style.width = `${el.offsetWidth}px`;
+    el.closest("main").append(copia);
+    let quadros = 0;
+    const passo = () => (++quadros < 12 && !signal.aborted ? requestAnimationFrame(passo) : copia.remove());
+    requestAnimationFrame(passo);
+  }, 100);
 }
 
 // Roda um quadro por vez, só enquanto o elemento está na tela. quadro(segundos, agora)
