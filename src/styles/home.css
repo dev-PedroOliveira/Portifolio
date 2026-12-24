@@ -12,9 +12,10 @@
   .lua { background: radial-gradient(circle at 62% 74%, transparent 40%, rgb(64 82 130 / 0.32) 66%, rgb(142 166 220 / 0.62) 84%); transform: translate(96vw, 122svh) translate(-50%, -50%); }
   .palco canvas { z-index: 2; cursor: crosshair; pointer-events: auto; }
   .universo { position: relative; overflow-x: clip; }
-  .topo { position: relative; height: 100svh; min-height: 620px; }
-  .experiencia { height: 200svh; }
-  .experiencia:last-child { height: 175svh; }
+  /* As alturas definem quanto se rola em cada transformação: mais altura, mais devagar. */
+  .topo { --tela: max(100svh, 620px); position: relative; height: calc(var(--tela) + 70svh); padding-top: 24svh; }
+  .experiencia { height: 230svh; }
+  .experiencia:last-child { height: 180svh; }
   .quadro-fixo { position: sticky; z-index: 3; top: 0; display: flex; align-items: center; height: 100svh; pointer-events: none; }
   .texto { width: min(480px, 44%); pointer-events: auto; }
   .texto h2, .cargo strong { transform-origin: left center; }
@@ -23,7 +24,6 @@
   .etiqueta:nth-of-type(2) { top: 24%; right: 1%; }
   .etiqueta:nth-of-type(3) { bottom: 16%; right: 30%; }
   .etiqueta:nth-of-type(4) { bottom: 22%; right: 2%; }
-  #experiencia { scroll-margin-top: -20svh; }
   .experiencia h2 { font-size: clamp(3rem, 6vw, 5.4rem); line-height: 0.95; }
   .cargo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; margin: 18px 0; padding-bottom: 14px; border-bottom: 1px solid var(--linha); }
   .experiencia ul { display: grid; gap: 8px; margin-top: 16px; }
@@ -31,8 +31,9 @@
   .experiencia li::before { content: "—"; display: inline-block; width: 18px; color: var(--marca); text-indent: 0; }
   .mais:hover { color: var(--marca); }
   .mais { display: inline-flex; align-items: center; gap: 7px; margin-top: 20px; padding: 4px 0; border-bottom: 1px solid var(--marca); }
-        .topo h1 { position: absolute; z-index: 1; top: 108px; right: max(20px, 50% - 640px); left: max(20px, 50% - 640px); display: flex; justify-content: space-between; font-size: min(15.6vw, 236px); line-height: 0.8; letter-spacing: -0.035em; transform: scaleY(1.32); transform-origin: top; }
-  .lado { position: absolute; z-index: 3; bottom: 56px; pointer-events: none; }
+  /* O nome fica parado na tela enquanto se desfaz em pontos (ver pontosDoNome em nuvem.js). */
+  .topo h1 { position: sticky; z-index: 1; top: 24svh; display: flex; justify-content: center; gap: 0.2em; font-size: min(15.6vw, 236px); line-height: 0.8; letter-spacing: -0.035em; transform: scaleY(1.32); transform-origin: top; }
+  .lado { position: absolute; z-index: 3; bottom: calc(100% - var(--tela) + 56px); pointer-events: none; }
   .lado.e { left: max(20px, 50% - 590px); width: 300px; font: 400 2rem/1.12 "Instrument Serif", serif; }
   .lado.d { right: max(20px, 50% - 590px); width: 270px; }
 
@@ -43,6 +44,8 @@
   .faixa > * + * { border-left: 1px solid var(--linha); }
   /* Projetos: dois blocos comuns, com um pouco de vida quando o mouse passa. */
   .projetos { padding: 90px 0 60px; }
+  .aquecendo { position: fixed; z-index: 1; top: 80px; left: 20px; opacity: 0.004; pointer-events: none; }
+  .aquecendo [data-mov] { opacity: 1 !important; visibility: visible !important; }
   .projetos > h2 { margin-bottom: 26px; font-size: clamp(2.4rem, 4vw, 3.2rem); }
   .blocos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .bloco { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--linha); border-radius: 20px; background: #0e0e11; transition: border-color 250ms; }
@@ -69,7 +72,8 @@
   .final { padding: 40px 0; }
 
   @media (max-width: 860px) {
-    .topo h1 { top: 84px; flex-direction: column; font-size: 28vw; line-height: 0.86; transform: none; }
+    .topo { padding-top: 84px; }
+    .topo h1 { top: 84px; flex-direction: column; gap: 0; margin-inline: 20px; font-size: 28vw; line-height: 0.86; transform: none; }
     .topo h1 span + span { align-self: flex-end; }
     .quadro-fixo { align-items: flex-end; padding-bottom: 84px; }
     .texto { width: 100%; }
@@ -80,9 +84,14 @@
     .projetos { padding: 60px 0 30px; }
     .blocos { grid-template-columns: 1fr; }
     .vista { height: 340px; }
-    .lado.e { right: 20px; bottom: 76px; left: 20px; width: auto; font-size: 1.7rem; }
+    .lado.e { right: 20px; bottom: calc(100% - var(--tela) + 76px); left: 20px; width: auto; font-size: 1.7rem; }
     .lado.d { display: none; }
     .faixa { grid-template-columns: 1fr; }
     .faixa > * + * { border-top: 1px solid var(--linha); border-left: 0; }
+  }
+
+  /* Sem animações, o nome sobe junto com a página em vez de esperar os pontos. */
+  @media (prefers-reduced-motion: reduce) {
+    .topo h1 { position: relative; top: 0; }
   }
 }

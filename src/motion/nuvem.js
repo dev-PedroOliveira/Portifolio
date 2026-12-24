@@ -1,10 +1,11 @@
-// Nuvem de pontos: começa como o rosto e, com a rolagem, vira o logo de cada experiência.
-// O rosto vem de uma imagem (cor) com mapa de profundidade (relevo); os logos são lidos dos próprios PNGs.
+// Nuvem de pontos: um mar sob o nome que, com a rolagem, vira o logo de cada experiência.
+// Os logos são lidos dos próprios PNGs.
 import * as THREE from "three";
 import { aoMedir, aoSair, observar, seguir as suavizar, semMovimento } from "./ciclo";
+import { funcoes, transicoes } from "./transicoes";
 
 const limitar = THREE.MathUtils.clamp;
-const ALTURA = 3.74; // altura visível, em unidades da cena, com a câmera a 8.1
+const ALTURA = 3.74, CENTRO = -0.36; // altura visível e centro da tela, em unidades da cena, com a câmera a 8.1
 
 // Espalha os pontos dentro do desenho do logo e dá a ele uma borda arredondada, como uma peça 3D.
 async function pontosDoLogo(src, total) {
@@ -46,17 +47,38 @@ async function pontosDoLogo(src, total) {
   return { pos, cor };
 }
 
-export async function nuvem(canvas, signal, { logos = [], marcos: elementos = [], sombra = "#3a0f08", meio = "#d9552c", luz = "#ffe9d2", cor = 0.45 } = {}) {
-  const marcos = [...elementos];
-  const dados = await (await fetch("/modelo/retrato.bin", { signal })).arrayBuffer();
-  const [total] = new Uint32Array(dados, 0, 1);
-  const pequeno = innerWidth < 700, usados = Math.round(total * (pequeno ? 0.6 : 1));
-  const geometria = new THREE.BufferGeometry();
-  geometria.setAttribute("tinta", new THREE.BufferAttribute(new Uint8Array(dados, 4, usados * 4), 4, true));
-  geometria.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(new Int16Array(dados, 4 + total * 4, usados * 3), (v) => v / 8000), 3));
-  geometria.setAttribute("acaso", new THREE.BufferAttribute(Float32Array.from({ length: usados * 4 }, Math.random), 4));
-  const formas = await Promise.all(logos.map((src) => pontosDoLogo(src, usados)));
+// Lê o nome que está escrito na página e devolve pontos exatamente em cima das letras.
+function pontosDoNome(titulo, w, h, un, total, pos) {
+  const tela = Object.assign(document.createElement("canvas"), { width: w, height: h }), ctx = tela.getContext("2d", { willReadFrequently: true });
+  const estilo = getComputedStyle(titulo), esticado = new DOMMatrix(estilo.transform).d, caixa = titulo.getBoundingClientRect(), fixo = parseFloat(estilo.top);
+  ctx.font = `${estilo.fontSize} "Instrument Serif"`;
+  ctx.letterSpacing = estilo.letterSpacing;
+  for (const parte of titulo.children) {
+    const r = parte.getBoundingClientRect(), m = ctx.measureText(parte.textContent);
+    const linha = (r.height / esticado + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+    ctx.setTransform(1, 0, 0, esticado, r.left, fixo + r.top - caixa.top);
+    ctx.fillText(parte.textContent, 0, linha);
+  }
+  const px = ctx.getImageData(0, 0, w, h).data, dentro = [];
+  for (let i = 0; i < w * h; i++) if (px[i * 4 + 3] > 140) dentro.push(i);
+  if (!dentro.length) return;
+  for (let n = 0; n < total; n++) {
+    const i = dentro[(Math.random() * dentro.length) | 0];
+    pos.set([((i % w) + Math.random() - w / 2) * un, CENTRO + (h / 2 - ((i / w) | 0) - Math.random()) * un, 0], n * 3);
+  }
+}
+
+export async function nuvem(canvas, signal, { titulo, logos = [], etapa } = {}) {
+  const pequeno = innerWidth < 700, total = pequeno ? 57000 : 95000;
+  const [formas] = await Promise.all([Promise.all(logos.map((src) => pontosDoLogo(src, total))), document.fonts.load('100px "Instrument Serif"', "Pedro")]);
   if (signal.aborted) return;
+  const geometria = new THREE.BufferGeometry();
+  // position guarda o lugar de cada ponto nas letras do nome; só os primeiros (letra = 1) saem de lá.
+  const doNome = Math.round(total * 0.3);
+  const nome = new THREE.BufferAttribute(new Float32Array(total * 3), 3);
+  geometria.setAttribute("position", nome);
+  geometria.setAttribute("letra", new THREE.BufferAttribute(Float32Array.from({ length: total }, (_, i) => (i < doNome ? 1 : 0)), 1));
+  geometria.setAttribute("acaso", new THREE.BufferAttribute(Float32Array.from({ length: total * 4 }, Math.random), 4));
   formas.forEach((forma, i) => {
     geometria.setAttribute(`pos${i}`, new THREE.BufferAttribute(forma.pos, 3));
     geometria.setAttribute(`cor${i}`, new THREE.BufferAttribute(forma.cor, 4, true));
@@ -66,59 +88,48 @@ export async function nuvem(canvas, signal, { logos = [], marcos: elementos = []
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const cena = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
-  camera.position.set(0, -0.36, 8.1);
+  camera.position.set(0, CENTRO, 8.1);
 
   const uniforms = {
-    tempo: { value: 0 }, soltura: { value: semMovimento ? 0 : 1 }, etapa: { value: 0 }, agito: { value: semMovimento ? 0 : 1 },
-    mouse: { value: new THREE.Vector2(9, 9) }, proporcao: { value: 1 }, tamanho: { value: 1 }, cor: { value: cor },
-    sombra: { value: new THREE.Color(sombra) }, meio: { value: new THREE.Color(meio) }, luz: { value: new THREE.Color(luz) },
+    tempo: { value: 0 }, soltura: { value: semMovimento ? 0 : 1 }, etapa: { value: 0 }, agito: { value: semMovimento ? 0 : 1 }, aparece: { value: 0 },
+    mouse: { value: new THREE.Vector2(9, 9) }, proporcao: { value: 1 }, tamanho: { value: 1 }, vao: { value: 13 }, rumo: { value: new THREE.Vector2(-1, 0) }, largo: { value: 1 }, logo: { value: new THREE.Matrix4() },
+    laranja: { value: new THREE.Color(1, 0.3, 0.08) }, azul: { value: new THREE.Color(0.22, 0.38, 1) },
   };
+  const passagem = (i) => `{
+        float e = clamp(etapa - ${i}., 0., 1.), brilho = .5, some = 1., sai = 0., chega = 0.;
+        vec3 centro = logo[3].xyz, de = ${i ? `(logo * vec4(pos${i - 1}, 1.)).xyz` : "position"}, para = (logo * vec4(pos${i}, 1.)).xyz;
+        ${semMovimento && i ? "chega = e; p = mix(de, para, e);" : transicoes[i]}
+        p += (fract(sin(acaso.wxy * 917. + acaso.xyw * 311.) * 4375.) - .5) * sai * (1. - chega) * .07;
+        vec3 agua = mix(laranja, azul, smoothstep(-.21, .21, p.x / vao)) * (.12 + brilho * 1.15) + vec3(1., .9, .8) * pow(brilho, 5.) * .5;
+        vec3 antes = ${i ? `pow(cor${i - 1}.rgb, vec3(2.2))` : "letra > .5 ? vec3(.9, .87, .82) : agua"}, depois = pow(cor${i}.rgb, vec3(2.2));
+        tom = mix(mix(antes, agua, sai * .8), depois, chega);
+        alfa = .95 * mix(mix(${i ? "1." : "letra > .5 ? aparece : some"}, some, sai), 1., chega);
+      }`;
   const pontos = new THREE.Points(geometria, new THREE.ShaderMaterial({
     uniforms, transparent: true, depthWrite: false,
     vertexShader: `
-      attribute vec4 acaso, tinta;
+      attribute vec4 acaso; attribute float letra;
       ${formas.map((_, i) => `attribute vec3 pos${i}; attribute vec4 cor${i};`).join("\n")}
-      uniform float tempo, soltura, etapa, agito, proporcao, tamanho, cor; uniform vec2 mouse;
-      uniform vec3 sombra, meio, luz;
+      uniform float tempo, soltura, etapa, agito, aparece, proporcao, tamanho, vao, largo; uniform vec2 mouse, rumo; uniform mat4 logo; uniform vec3 laranja, azul;
       varying vec3 tom; varying float alfa;
-      // Cada ponto parte num momento diferente, então a forma se desfaz e se refaz aos poucos.
-      float troca(float inicio) { return smoothstep(acaso.w * .5, .5 + acaso.w * .5, clamp(etapa - inicio, 0., 1.)); }
+      ${funcoes}
       void main() {
-        vec3 dir = normalize(acaso.xyz - .5);
-        float base = max(smoothstep(-1.15, -2., position.y), smoothstep(.8, 1.3, abs(position.x)));
-        vec3 p = vec3(position.xy, (position.z - .5) * .8);
-        p += vec3(dir.x, -abs(dir.y) * .5, dir.z) * base * acaso.w * .5;
-
-        float lum = dot(tinta.rgb, vec3(.3, .59, .11));
-        float v = clamp((lum - .1) * 1.25 + (tinta.a - .5) * .9, 0., 1.);
-        float cabelo = smoothstep(.35, .7, position.y) * (1. - smoothstep(.14, .32, lum));
-        v = clamp(v + cabelo * (.24 + (tinta.a - .5) * 1.6), 0., 1.);
-        vec3 duo = v < .45 ? mix(sombra, meio, v / .45) : mix(meio, luz, (v - .45) / .55);
-        tom = mix(duo, pow(tinta.rgb, vec3(2.2)) * 1.35, cor);
-        // A camiseta pega a luz azul do fundo; a pele e o cabelo, a laranja.
-        tom *= mix(vec3(1.), vec3(.68, .84, 1.25), smoothstep(-.95, -1.15, position.y) * smoothstep(.45, .65, lum));
-        alfa = (.45 + .55 * v) * (1. - base * .95);
-
-        float m, voo = 0.;
-        ${formas.map((_, i) => `
-        m = troca(${i}.);
-        p = mix(p, pos${i}, m); tom = mix(tom, pow(cor${i}.rgb, vec3(2.2)), m); alfa = mix(alfa, .95, m); v = mix(v, .55, m);
-        voo = max(voo, m * (1. - m) * 4.);`).join("")}
-        vec3 giro = vec3(-p.y, p.x, sin(acaso.x * 6.28)) * .35;
-        p += (dir * (.35 + acaso.x * .8) + giro) * voo * agito;
+        vec3 dir = normalize(acaso.xyz - .5), p;
+        float u = acaso.x, v = acaso.y, s = acaso.z;
+        ${formas.map((_, i) => (i < formas.length - 1 ? `if (etapa <= ${i + 1}.) ` : "") + passagem(i)).join(" else ")}
         p.z += sin(tempo * 1.3 + acaso.w * 6.28) * .008;
 
-        float s = smoothstep(acaso.w * .45, .55 + acaso.w * .45, soltura);
-        p += dir * s * (.8 + acaso.x * 2.4);
-        vec4 mv = modelViewMatrix * vec4(p, 1.);
+        float solto = smoothstep(acaso.w * .45, .55 + acaso.w * .45, soltura);
+        p += dir * solto * (.8 + acaso.x * 2.4);
+        vec4 mv = viewMatrix * vec4(p, 1.);
         vec4 clip = projectionMatrix * mv;
         vec2 d = clip.xy / clip.w - mouse; d.x *= proporcao;
         float perto = smoothstep(.15, .0, length(d));
         mv.xyz += vec3(normalize(d + 1e-4) * .16, .25) * perto * (.35 + acaso.w);
-        tom = mix(tom, mix(meio, tom * 1.5, clamp(etapa, 0., 1.)), max(perto * .8, s * .6));
-        alfa *= 1. - s * .4;
+        tom *= 1. + perto * .5;
+        alfa *= 1. - solto * .4;
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = tamanho * (.55 + v * .75 + acaso.w * .3 + perto * 1.4) * (7. / -mv.z);
+        gl_PointSize = tamanho * (.96 + acaso.w * .3 + perto * 1.4) * (7. / -mv.z);
       }`,
     fragmentShader: `
       varying vec3 tom; varying float alfa;
@@ -130,12 +141,9 @@ export async function nuvem(canvas, signal, { logos = [], marcos: elementos = []
       }`,
   }));
   pontos.frustumCulled = false;
-  const grupo = new THREE.Group();
-  grupo.add(pontos);
-  cena.add(grupo);
+  cena.add(pontos);
 
-  // Onde o rosto e os logos ficam em cada tamanho de tela.
-  const lugar = { rosto: {}, logo: {} };
+  const lugar = new THREE.Vector3(), giro = new THREE.Euler(), quat = new THREE.Quaternion(), escala = new THREE.Vector3(1, 1, 1);
   const ajustar = () => {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
@@ -143,29 +151,23 @@ export async function nuvem(canvas, signal, { logos = [], marcos: elementos = []
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const un = ALTURA / h;
+    uniforms.vao.value = Math.max(4.6, ALTURA * camera.aspect * 1.9);
     if (innerWidth <= 860) {
-      const topo = 64 + w * 0.5, s = Math.min((h - 40 - topo) / h, 1.447 * camera.aspect);
-      lugar.rosto = { x: 0, y: -0.36 * (1 - s) - (topo + (h - 40 - topo) / 2 - h / 2) * un, s };
-      lugar.logo = { x: 0, y: -0.36 + h * 0.22 * un, s: Math.min(0.55, 0.3 * ALTURA * camera.aspect) };
+      lugar.set(0, CENTRO + h * 0.22 * un, 0);
+      escala.setScalar(Math.min(0.55, 0.3 * ALTURA * camera.aspect));
+      // O laço entre os logos: para baixo no celular, para a esquerda no computador.
+      uniforms.rumo.value.set(0, -ALTURA * 0.5);
+      uniforms.largo.value = ALTURA * camera.aspect * 0.32;
     } else {
-      const s = Math.min(0.94, camera.aspect * 0.62);
-      lugar.rosto = { x: -(w * 0.039) * un, y: -0.36 * (1 - s), s };
-      lugar.logo = { x: ALTURA * camera.aspect * 0.22, y: -0.36, s: Math.min(1, camera.aspect * 0.7) };
+      lugar.set(ALTURA * camera.aspect * 0.22, CENTRO, 0);
+      escala.setScalar(Math.min(1, camera.aspect * 0.7));
+      uniforms.rumo.value.set(-ALTURA * camera.aspect * 0.62, 0);
+      uniforms.largo.value = ALTURA * 0.27;
     }
+    pontosDoNome(titulo, w, h, un, doNome, nome.array);
+    nome.needsUpdate = true;
   };
   aoMedir(canvas, signal, ajustar);
-
-  // Etapa pela rolagem: 0 no rosto, 1 no primeiro logo, e assim por diante, com uma pausa em cada parada.
-  const lerEtapa = () => {
-    const meioTela = innerHeight / 2;
-    const centros = marcos.map((el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 - meioTela; });
-    const ultimo = centros.length - 1;
-    for (let i = 0; i < ultimo; i++) if (centros[i + 1] > 0) {
-      const f = limitar(-centros[i] / (centros[i + 1] - centros[i]), 0, 1);
-      return i + THREE.MathUtils.smoothstep(f, 0.12, 0.8);
-    }
-    return Math.max(0, ultimo);
-  };
 
   const cursor = new THREE.Vector2(9, 9), alvo = { x: 0, y: 0, ativo: false };
   addEventListener("pointermove", (e) => {
@@ -175,7 +177,7 @@ export async function nuvem(canvas, signal, { logos = [], marcos: elementos = []
     alvo.y = limitar(cursor.y, -1, 1);
     alvo.ativo = true;
   }, { passive: true, signal });
-  let visivel = true, soltarAte = 0, tempo = 0, etapa = lerEtapa();
+  let visivel = true, soltarAte = 0, tempo = 0;
   observar(canvas, signal, (dentro) => (visivel = dentro));
   canvas.addEventListener("click", () => (soltarAte = tempo + 0.7));
 
@@ -185,8 +187,9 @@ export async function nuvem(canvas, signal, { logos = [], marcos: elementos = []
     const dt = Math.min(relogio.getDelta(), 0.05);
     if (!visivel) return;
     const t = (tempo = relogio.getElapsed());
-    etapa = suavizar(etapa, lerEtapa(), 9, dt);
-    uniforms.etapa.value = etapa;
+    uniforms.etapa.value = semMovimento ? etapa.ler() : etapa.valor;
+    // Os pontos das letras surgem enquanto o nome escrito se apaga.
+    uniforms.aparece.value = semMovimento ? 0 : THREE.MathUtils.smoothstep(scrollY / innerHeight, 0.04, 0.16);
     uniforms.tempo.value = semMovimento ? 0 : t;
     uniforms.proporcao.value = camera.aspect;
     uniforms.tamanho.value = (renderer.getPixelRatio() * canvas.clientHeight) / (pequeno ? 420 : 360);
@@ -195,14 +198,12 @@ export async function nuvem(canvas, signal, { logos = [], marcos: elementos = []
     const solto = t < soltarAte;
     uniforms.soltura.value = suavizar(uniforms.soltura.value, solto ? 1 : 0, solto ? 5 : 2.4, dt);
 
-    const k = THREE.MathUtils.smoothstep(etapa, 0, 1), a = lugar.rosto, b = lugar.logo, mix = THREE.MathUtils.lerp;
-    grupo.position.set(mix(a.x, b.x, k), mix(a.y, b.y, k), 0);
-    grupo.scale.setScalar(mix(a.s, b.s, k));
-    // O rosto só tem a frente, então gira pouco; os logos têm os dois lados e giram mais.
     const olhar = alvo.ativo || semMovimento ? alvo : { x: Math.sin(t * 0.6) * 0.6, y: Math.sin(t * 0.43) * 0.3 };
-    const balanco = semMovimento ? 0 : Math.sin(t * 0.7) * 0.22 * k;
-    grupo.rotation.y = suavizar(grupo.rotation.y, olhar.x * mix(0.36, 0.6, k) + balanco, 4, dt);
-    grupo.rotation.x = suavizar(grupo.rotation.x, -olhar.y * mix(0.14, 0.3, k), 4, dt);
+    // O logo também gira com a rolagem, então a página responde mesmo com ele já formado.
+    const rolagem = semMovimento ? 0 : Math.sin((scrollY / innerHeight - 2.15) * 2.73) * 0.4;
+    giro.y = suavizar(giro.y, olhar.x * 0.6 + rolagem + (semMovimento ? 0 : Math.sin(t * 0.7) * 0.22), 6, dt);
+    giro.x = suavizar(giro.x, -olhar.y * 0.3, 4, dt);
+    uniforms.logo.value.compose(lugar, quat.setFromEuler(giro), escala);
     renderer.render(cena, camera);
   });
   aoSair(signal, () => { renderer.setAnimationLoop(null); geometria.dispose(); renderer.dispose(); renderer.forceContextLoss(); });

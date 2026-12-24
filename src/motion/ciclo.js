@@ -21,6 +21,23 @@ export function aoMedir(el, signal, fn) {
   fn();
 }
 
+// A primeira vez que o navegador desenha um trecho pesado custa alguns quadros. Aqui isso acontece logo no
+// carregamento, com uma cópia quase transparente dele, para a rolagem não travar quando chegar no verdadeiro.
+let aquecido = false;
+export async function aquecer(el, signal) {
+  await Promise.allSettled([...el.querySelectorAll("img")].map((img) => img.decode()));
+  if (aquecido || signal.aborted || scrollY > innerHeight) return;
+  aquecido = true;
+  const copia = el.cloneNode(true);
+  copia.inert = true;
+  copia.classList.add("aquecendo");
+  copia.style.width = `${el.offsetWidth}px`;
+  el.closest("main").append(copia);
+  let quadros = 0;
+  const passo = () => (++quadros < 12 && !signal.aborted ? requestAnimationFrame(passo) : copia.remove());
+  requestAnimationFrame(passo);
+}
+
 // Roda um quadro por vez, só enquanto o elemento está na tela. quadro(segundos, agora)
 export function enquantoVisivel(el, signal, quadro) {
   let visivel = false, antes = 0;

@@ -14,6 +14,7 @@ export const portfolioTranslations = {
         period: "Jul 2026 — Present",
         duration: "6 months",
         location: "Remote",
+        technologies: ["AI", "Automation", "Workflows", "Integrations"],
         summary:
           "Part of the engineering team, supporting the development of AI workflows and automation solutions to improve healthcare operations and patient experience.",
         details: [

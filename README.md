@@ -35,7 +35,6 @@ npm run build
 - `src/motion`: animações. Cada uma para sozinha quando a página é trocada.
 - `src/i18n`: textos e troca de idioma.
 - `src/styles`: um arquivo de estilo por página, mais `base.css` e `phone.css`.
-- `public/modelo/retrato.bin`: o retrato em pontos.
 
 ## Publicação
 

@@ -4,19 +4,24 @@ import Icon from "../components/Icon";
 import PhoneMockup from "../components/PhoneMockup";
 import { useMotion } from "../hooks/useMotion";
 import { useLanguage } from "../i18n";
+import { aquecer } from "../motion/ciclo";
+import { etapas } from "../motion/etapas";
 import { movimento } from "../motion/movimento";
 import { blocos } from "../motion/projetos";
 
 async function start(page, signal) {
-  movimento(page, signal);
+  const etapa = etapas([...page.querySelectorAll(".experiencia")]);
+  movimento(page, signal, etapa);
   blocos(page, signal);
+  aquecer(page.querySelector(".blocos"), signal);
 
   const canvas = page.querySelector("canvas");
   try {
     const { nuvem } = await import("../motion/nuvem");
     await nuvem(canvas, signal, {
+      titulo: page.querySelector("h1"),
       logos: canvas.dataset.logos.split(","),
-      marcos: page.querySelectorAll(".topo, .experiencia"),
+      etapa,
     });
     if (!signal.aborted) canvas.classList.add("pronto");
   } catch (error) {
@@ -72,7 +77,7 @@ export default function Home() {
           <div className="camada">
             <canvas
               role="img"
-              aria-label={ui.altFace}
+              aria-label={ui.altPoints}
               data-logos={experiences.map((item) => item.brandLogo).join()}
             />
           </div>
@@ -93,7 +98,7 @@ export default function Home() {
                 <div className="quadro-fixo">
                   <div className="texto">
                     <h2 data-mov="nome">{item.company}</h2>
-                    <p className="cargo">
+                    <p className="cargo" data-mov="linha">
                       <strong data-mov="cargo">{item.role}</strong>
                       <span className="suave" data-mov="periodo">
                         {item.period}
